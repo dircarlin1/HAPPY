@@ -1,0 +1,297 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+.page {
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.active {
+    display: flex;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.card h1 {
+    color: #ff4f81;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.8;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+#yes {
+    background: #ff4f81;
+    color: white;
+}
+
+#no {
+    background: #ececec;
+}
+
+.next-btn {
+    margin-top: 20px;
+    background: white;
+}
+
+.gallery {
+    width: 100%;
+    max-width: 420px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 65vh;
+    object-fit: cover;
+    border-radius: 25px;
+    display: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.active-photo {
+    display: block !important;
+}
+
+.gallery-text {
+    text-align: center;
+    color: white;
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.letter {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 25px;
+    padding: 25px;
+    text-align: center;
+    max-height: 75vh;
+    overflow: auto;
+}
+
+.letter h2 {
+    color: #ff4f81;
+    margin-bottom: 15px;
+}
+
+.letter p {
+    color: #555;
+    line-height: 1.9;
+}
+
+.final {
+    text-align: center;
+    color: white;
+}
+
+.final h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.final h2 {
+    margin-bottom: 15px;
+}
+
+.final p {
+    font-size: 18px;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    pointer-events: none;
+    animation: heartFloat linear infinite;
+}
+
+@keyframes heartFloat {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .gallery img {
+        height: 60vh;
+    }
+
+    .final h1 {
+        font-size: 2rem;
+    }
+
+    .gallery-text {
+        font-size: 18px;
+    }
+}
+
+/* FOTO KENANGAN HALAMAN TERAKHIR */
+
+.photo-frame {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background: white;
+    padding: 6px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    animation: floatPhoto 4s ease-in-out infinite;
+    z-index: 2;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.photo1 {
+    top: 5%;
+    left: 5%;
+    transform: rotate(-8deg);
+}
+
+.photo2 {
+    top: 5%;
+    right: 5%;
+    transform: rotate(8deg);
+}
+
+.photo3 {
+    bottom: 5%;
+    left: 5%;
+    transform: rotate(6deg);
+}
+
+.photo4 {
+    bottom: 5%;
+    right: 5%;
+    transform: rotate(-6deg);
+}
+
+@keyframes floatPhoto {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Supaya tulisan berada di atas foto */
+.final {
+    position: relative;
+    z-index: 3;
+    max-width: 700px;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+
+    .photo-frame {
+        width: 85px;
+        height: 85px;
+    }
+
+    .photo1 {
+        top: 3%;
+        left: 3%;
+    }
+
+    .photo2 {
+        top: 3%;
+        right: 3%;
+    }
+
+    .photo3 {
+        bottom: 3%;
+        left: 3%;
+    }
+
+    .photo4 {
+        bottom: 3%;
+        right: 3%;
+    }
+
+    .final {
+        padding: 0 90px;
+    }
+
+    .final h1 {
+        font-size: 2rem;
+    }
+
+    .final p {
+        font-size: 14px;
+    }
+}
